@@ -139,4 +139,6 @@ dang , looks good
 
 ---
 
-Now i am goin to write a binary in rust to check if it actually works or not 
+Now i am goin to write a binary in rust to check if it actually works or not ,
+[new session ] : So as doin things with adb everytime on phone is getting really inefficient , i will write a rust binary that gives
+                 the output above eazy , oh wait no , i can js change the command to `cat` , awww my useless cat.
