@@ -20,14 +20,17 @@ pub fn therm_col() -> Temps {
         .arg(&dump)
          .output();
     // `process::Command` uses `posix_spawn` directly , so using sh -c for pipes
+
     let cmd = match cmd {
         Ok(t) => t,
         // NOTE: returns 0.0 fp  on Err
         Err(_) => 
         return Temps {
+
             cpu: 0.0,
             gpu: 0.0,
             exit_code: 1,
+       // NOTE: exit code 1 , when the command returned an error instead of the `Output`  
         },
     };
     // We already have a snippet of which kind of output we will get : 
@@ -44,6 +47,7 @@ pub fn therm_col() -> Temps {
             cpu: 0.0 , 
             gpu: 0.0, 
             exit_code: 2,
+    // NOTE: exit code 2 when failed on extracting data correctly but the command ran and returned sucessfully 
         }, 
 
     };

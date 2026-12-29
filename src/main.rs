@@ -10,8 +10,17 @@ fn main() {
     loop {
 
     let temp: Temps = therm_col();
-        if temp.exit_code != 0 {
-            println!("Error occured");
+    
+    let exit = temp.exit_code;
+
+    if exit == 0 {
+            continue;
+        } else if exit == 1 {
+            // TODO: add proper err msgs 
+            println!("Error occured while ");
+            std::process::exit(1);
+        } else if exit == 2 {
+            println!("Error occured while ");
             std::process::exit(1);
         }
 
