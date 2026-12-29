@@ -1,20 +1,23 @@
 use crate::therms::{Temps, therm_col};
 use std::time::Duration;
 use std::thread::sleep;
+use crate::http::http_send;
 
 mod therms;
+mod http;
 
 fn main() {
 
     let reset_time = Duration::new(5 , 0);
-    loop {
 
+loop{
     let temp: Temps = therm_col();
-    
     let exit = temp.exit_code;
+    http_send();
 
     if exit == 0 {
-            continue;
+        println!("Cpu: {}, Gpu: {}", temp.cpu, temp.gpu);
+        sleep(reset_time); 
         } else if exit == 1 {
             // TODO: add proper err msgs 
             println!("Error occured while ");
@@ -23,9 +26,5 @@ fn main() {
             println!("Error occured while ");
             std::process::exit(1);
         }
-
-    println!("Cpu: {}, Gpu: {}", temp.cpu, temp.gpu);
-    sleep(reset_time); 
-
     }
 }
