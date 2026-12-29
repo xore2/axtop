@@ -13,10 +13,10 @@ fn main() {
 loop{
     let temp: Temps = therm_col();
     let exit = temp.exit_code;
-    http_send();
 
     if exit == 0 {
         println!("Cpu: {}, Gpu: {}", temp.cpu, temp.gpu);
+        http_send(temp.cpu, temp.gpu);
         sleep(reset_time); 
         } else if exit == 1 {
             // TODO: add proper err msgs 
