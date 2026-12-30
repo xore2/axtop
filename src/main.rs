@@ -15,9 +15,13 @@ loop{
     let exit = temp.exit_code;
 
     if exit == 0 {
-        println!("Cpu: {}, Gpu: {}", temp.cpu, temp.gpu);
-        http_send(temp.cpu, temp.gpu);
-        sleep(reset_time); 
+        let exit_code = http_send(temp.cpu, temp.gpu);
+  //      if exit_code == 0 {
+            sleep(reset_time); 
+    //            continue;
+            //} else {
+              //  panic!("Failed to send cpu temps to server");
+            //} 
         } else if exit == 1 {
             // TODO: add proper err msgs 
             println!("Error occured while ");
