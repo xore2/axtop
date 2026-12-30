@@ -21,6 +21,7 @@ pub fn http_send(cpu: f32, gpu: f32) {
 
     match result {
         Ok(_) => {},
+        // NOTE: `eprintln` prints the output to `stderr`
         Err(e) => eprintln!("Unexpected error occured : {e}"),
         } 
 }
