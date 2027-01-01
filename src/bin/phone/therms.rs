@@ -12,7 +12,7 @@ pub struct Temps {
 pub fn therm_col() -> Temps { 
     
     // NOTE: absolute path for now develop only :3 
-    let dump = "cat /home/archbtw/axtop/data | sed -n '/Current temperatures from HAL:/{n;N;p;}'";
+    let dump = "cat /home/xore/axtop/data | sed -n '/Current temperatures from HAL:/{n;N;p;}'";
     // Here the whole command is `sh -c"dumpsys thermalservice | sed -n '/Current temperatures from HAL:/{n;N;p;}'"`
     
     let cmd = Command::new("sh")
@@ -26,7 +26,6 @@ pub fn therm_col() -> Temps {
         // NOTE: returns 0.0 fp  on Err
         Err(_) => 
         return Temps {
-
             cpu: 0.0,
             gpu: 0.0,
             exit_code: 1,
@@ -58,7 +57,6 @@ pub fn therm_col() -> Temps {
     let gpu_therms: &str = split_vec[2].split(",").nth(0).unwrap().split("=").nth(1).unwrap();
 
 
-    // NOTE: It takes f32 i hallucinated over it
     let temps: Temps = Temps{
         cpu: cpu_therms.trim().parse().unwrap(),
         gpu: gpu_therms.trim().parse().unwrap(),

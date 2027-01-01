@@ -1,7 +1,7 @@
 use crate::therms::{Temps, therm_col};
 use std::time::Duration;
 use std::thread::sleep;
-use crate::http::http_send;
+use crate::http::tcp_send;
 
 mod therms;
 mod http;
@@ -15,7 +15,7 @@ loop{
     let exit = temp.exit_code;
 
     if exit == 0 {
-        http_send(temp.cpu, temp.gpu);
+        tcp_send(temp.cpu, temp.gpu);
             sleep(reset_time); 
         } else if exit == 1 {
             // TODO: add proper err msgs 
